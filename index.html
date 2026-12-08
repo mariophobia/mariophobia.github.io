@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maria Żukowska</title>
+<meta name="claude:search" content="A personal design portfolio website with an editorial look: large serif headlines, white paper and a violet accent. Visitors browse selected UX, research, information architecture and branding projects, open case study pages, and read about education, experience, skills and contact details. Similar to a studio portfolio or an online design magazine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal and editorial: a quiet design magazine about one young designer's work
+   IDEA a city wayfinding plan: projects are stations, disciplines are the lines running through them
+   PICTURE the hero line map of five projects and four disciplines, then large mockups on lavender print panels
+   COLOUR white paper, deep ink, her boards' violet as the one accent, lavender fields, lime as a small signal
+   TYPE Instrument Serif for headlines and names, Schibsted Grotesk for text and metadata
+   LAYOUT name across the top, statement and intro beneath, line map as a full-width band; phone stacks name, statement, map */
+:root{color-scheme:light dark;
+--bg:light-dark(#fcfbf8,#121019);
+--ink:light-dark(#17141f,#efecf6);
+--mute:light-dark(#59546a,#aaa5ba);
+--rule:light-dark(#dcd8e4,#2e2a3c);
+--vio:light-dark(#4a2fd0,#ab9dff);
+--lav:light-dark(#ece8fb,#1d1830);
+--panel:light-dark(#e9e4fa,#d9d1f6);
+--lime:light-dark(#8e9b12,#cfdc55);
+--l1:light-dark(#4a2fd0,#ab9dff);--l2:light-dark(#17141f,#efecf6);--l3:light-dark(#9a88f2,#6f5bd6);--l4:light-dark(#a3b119,#cfdc55);
+--serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+--sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--vio);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;z-index:20}
+.skip:focus{left:12px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+/* header */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);max-width:none}
+.brand{font:400 24px/1 var(--serif);text-decoration:none;white-space:nowrap}
+.brand .s{display:none}
+.top nav{display:flex;gap:clamp(14px,2.4vw,32px)}
+.top nav a{font-size:15px;font-weight:500;text-decoration:none;padding:12px 0;position:relative;white-space:nowrap}
+.top nav a::after{content:"";position:absolute;left:0;right:100%;bottom:6px;height:1.5px;background:var(--vio);transition:right .25s}
+.top nav a:hover::after,.top nav a[aria-current]::after{right:0}
+/* hero */
+.hero{background:var(--lav);padding-top:clamp(40px,6vw,88px)}
+.name{font:400 clamp(64px,12.5vw,184px)/.9 var(--serif);letter-spacing:-.03em;margin:0}
+.name span{display:block}
+.lede{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);margin-top:clamp(28px,4vw,56px);align-items:end}
+.statement{font:500 clamp(24px,2.7vw,36px)/1.18 var(--sans);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.intro{margin:0;color:var(--mute);max-width:36em}
+.intro strong{color:var(--ink);font-weight:600}
+/* line map */
+.map{margin-top:clamp(40px,6vw,80px);border-top:1px solid var(--ink);padding-top:18px}
+.map h2{font:600 15px/1.3 var(--sans);margin:0 0 4px}
+.map p.k{margin:0 0 18px;color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:11em repeat(5,minmax(0,1fr));position:relative}
+.st{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 4px 14px;text-decoration:none;font:400 clamp(17px,1.7vw,24px)/1.05 var(--serif);min-height:56px}
+.st:hover{color:var(--vio)}
+.st small{display:block;font:500 13px/1.4 var(--sans);color:var(--mute);margin-top:4px}
+.ln{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;min-height:44px}
+.ln b{font-weight:500;font-size:15px;display:flex;align-items:center;gap:8px}
+.ln b i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.tr{grid-column:2/-1;position:relative;height:44px}
+.tr .bar{position:absolute;top:50%;height:6px;margin-top:-3px;background:var(--c);border-radius:3px}
+.tr .dot{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--bg);border:4px solid var(--c)}
+.col{position:absolute;top:0;bottom:0;width:1px;background:var(--rule)}
+.cue{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(36px,5vw,64px);font-weight:500;font-size:15px;text-decoration:none}
+.cue span{display:inline-block;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+/* section heads */
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;border-bottom:1px solid var(--ink);padding-bottom:18px;margin-bottom:clamp(32px,5vw,64px)}
+.sh h2{font:400 clamp(44px,6vw,88px)/.95 var(--serif);letter-spacing:-.025em;margin:0}
+.sh p{margin:0;color:var(--mute);max-width:32em;justify-self:end}
+/* work */
+.fl{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(24px,4vw,48px);text-decoration:none}
+.fl+.fl{border-top:1px solid var(--rule)}
+.fl:nth-of-type(even) .pic{order:2}
+.pic{background:var(--panel);border-radius:4px;overflow:hidden;display:grid;place-items:center;padding:clamp(16px,3vw,40px);aspect-ratio:4/3}
+.pic img{max-height:100%;object-fit:contain;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+a:hover .pic img{transform:scale(1.035)}
+.cat{font-size:14px;font-weight:600;color:var(--vio);margin:0 0 10px}
+.fl h3{font:400 clamp(36px,4.4vw,64px)/1 var(--serif);letter-spacing:-.02em;margin:0 0 14px}
+.fl .d{margin:0 0 20px;max-width:30em}
+dl.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0 0 22px;font-size:15px}
+dl.meta dt{color:var(--mute)}
+dl.meta dd{margin:0}
+.more{font-weight:600;font-size:15px;display:inline-flex;gap:8px;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.fl:hover .more,.sec:hover .more{color:var(--vio)}
+.secs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(32px,5vw,56px);padding-top:clamp(24px,4vw,40px);border-top:1px solid var(--ink)}
+.secs>h3{grid-column:1/-1;font:600 15px/1 var(--sans);margin:0}
+.sec{text-decoration:none;display:block}
+.sec .pic{aspect-ratio:16/10;margin-bottom:18px}
+.sec h4{font:400 clamp(30px,3vw,42px)/1 var(--serif);margin:0 0 10px}
+.sec p{margin:0 0 14px;color:var(--mute);font-size:16px}
+/* about */
+.about{background:var(--ink);color:var(--bg)}
+.about .sh{border-color:var(--bg)}
+.about .sh p,.about .m{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.ab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px)}
+.pull{font:400 clamp(30px,3.4vw,48px)/1.1 var(--serif);margin:0;letter-spacing:-.015em}
+.ab .txt p{margin:0 0 1em;max-width:36em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:clamp(40px,5vw,72px);border-top:1px solid color-mix(in srgb,var(--bg) 30%,var(--ink));padding-top:24px}
+.facts h3{font:600 15px/1.3 var(--sans);margin:0 0 10px;color:var(--panel)}
+.facts p,.facts ul{margin:0;padding:0;list-style:none;font-size:16px}
+.facts li{padding:2px 0}
+/* education */
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.ed{border-top:6px solid var(--c);padding-top:20px}
+.ed .w{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 6px}
+.ed h3{font:400 clamp(32px,3.6vw,52px)/1 var(--serif);margin:0 0 8px;letter-spacing:-.02em}
+.ed p{margin:0;max-width:30em}
+.ed .tag{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;background:var(--lav);padding:4px 10px;border-radius:99px}
+/* experience */
+.span{position:relative;height:40px;margin-bottom:clamp(28px,4vw,48px);border-bottom:1px solid var(--rule)}
+.span i{position:absolute;top:8px;height:14px;border-radius:7px;background:var(--c)}
+.span em{position:absolute;bottom:-26px;font:500 13px/1 var(--sans);font-style:normal;color:var(--mute);transform:translateX(-50%)}
+.job{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);gap:clamp(20px,3vw,48px);padding-block:clamp(24px,3vw,36px);border-top:1px solid var(--rule)}
+.job .when{font:400 clamp(26px,2.6vw,36px)/1.05 var(--serif);white-space:nowrap}
+.job .when small{display:block;font:500 14px/1.4 var(--sans);color:var(--mute);margin-top:6px;white-space:normal}
+.job h3{font:600 20px/1.3 var(--sans);margin:0 0 2px}
+.job .org{margin:0 0 12px;color:var(--vio);font-weight:500}
+.job ul{margin:0;padding-left:1.1em;font-size:16px}
+.job li{margin-bottom:4px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;align-content:start;margin:0;padding:0;list-style:none}
+.tags li{font-size:14px;border:1px solid var(--rule);padding:4px 11px;border-radius:99px;white-space:nowrap}
+/* skills */
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+.sk>div{padding:24px 24px 28px 0;border-bottom:1px solid var(--rule)}
+.sk>div:not(:nth-child(3n+1)){padding-left:24px;border-left:1px solid var(--rule)}
+.sk h3{font:400 30px/1.05 var(--serif);margin:0 0 6px}
+.sk .w{margin:0 0 14px;font-size:14px;color:var(--mute)}
+/* contact */
+.contact{background:var(--vio);color:#fff}
+.contact h2{font:400 clamp(52px,9vw,140px)/.92 var(--serif);letter-spacing:-.03em;margin:0 0 clamp(24px,4vw,48px);text-wrap:balance}
+.cg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:end;border-top:1px solid rgba(255,255,255,.5);padding-top:24px}
+.mail{font:400 clamp(28px,4.2vw,60px)/1.05 var(--serif);text-decoration:none;overflow-wrap:anywhere;border-bottom:2px solid rgba(255,255,255,.6)}
+.mail:hover{border-color:#fff}
+.cg p{margin:0 0 6px}
+.btn{font:600 15px/1 var(--sans);background:#fff;color:#2a1a86;border:0;border-radius:99px;padding:14px 20px;min-height:44px;cursor:pointer;margin-top:18px}
+.btn:hover{background:var(--panel)}
+.contact .m{color:rgba(255,255,255,.8)}
+:root[data-theme=dark] .contact{background:#2c1d8e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .contact{background:#2c1d8e}}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);padding-block:28px}
+/* case study */
+.case[hidden],.home[hidden]{display:none}
+.ch{background:var(--lav)}
+.back{display:inline-flex;gap:8px;font-weight:600;font-size:15px;text-decoration:none;margin-bottom:clamp(28px,4vw,56px);padding:10px 0}
+.back:hover{color:var(--vio)}
+.ch h1{font:400 clamp(56px,10vw,152px)/.9 var(--serif);letter-spacing:-.03em;margin:0 0 20px;outline:0}
+.ch .sum{font:500 clamp(20px,2.2vw,28px)/1.3 var(--sans);letter-spacing:-.01em;max-width:30em;margin:0 0 clamp(28px,4vw,48px)}
+.cm{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:18px 28px;border-top:1px solid var(--ink);padding-top:18px;margin:0}
+.cm dt{font-size:14px;color:var(--mute)}
+.cm dd{margin:2px 0 0;font-weight:500}
+.hi{background:var(--panel);display:grid;place-items:center;padding:clamp(24px,5vw,72px) 16px}
+.hi img{mix-blend-mode:multiply;width:min(100%,620px)}
+.cs{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:clamp(20px,4vw,64px);padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--rule)}
+.cs:first-child{border-top:0}
+.cs .n{font:400 clamp(26px,2.6vw,36px)/1.05 var(--serif)}
+.cs .n span{display:block;font:600 14px/1.4 var(--sans);color:var(--vio);margin-bottom:6px}
+.cs .n{align-self:start;position:sticky;top:84px}
+.cs p{margin:0 0 1em;max-width:40em}
+.cs h3{font:600 17px/1.3 var(--sans);margin:1.4em 0 .5em}
+.cs ul,.cs ol{margin:0 0 1em;padding-left:1.2em;max-width:40em}
+.cs li{margin-bottom:5px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{background:var(--lav);border-radius:4px;padding:20px 22px}
+.card h4{font:400 26px/1.1 var(--serif);margin:0 0 6px}
+.card p{margin:0;font-size:16px}
+.big{font:400 clamp(56px,7vw,96px)/.9 var(--serif);color:var(--vio);display:block;margin-bottom:8px;letter-spacing:-.03em}
+.steps{counter-reset:s;list-style:none;padding:0!important}
+.steps li{counter-increment:s;position:relative;padding:10px 0 10px 2.4em;border-bottom:1px solid var(--rule);margin:0!important}
+.steps li::before{content:counter(s);position:absolute;left:0;top:10px;font:400 24px/1 var(--serif);color:var(--vio)}
+.cs .tags{padding:0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;list-style:none;padding:0!important}
+.flow li{margin:0!important;background:var(--lav);padding:6px 12px;border-radius:4px;font-size:15px;font-weight:500}
+.flow li:not(:last-child)::after{content:"→";margin-left:10px;color:var(--vio)}
+figure{margin:20px 0}
+figure .pp{background:var(--panel);border-radius:4px;padding:18px;display:grid;place-items:center}
+figure .pp img{mix-blend-mode:multiply}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+blockquote{margin:24px 0;padding:0;font:400 clamp(28px,3vw,42px)/1.12 var(--serif);max-width:24em;letter-spacing:-.01em}
+blockquote.q{border-left:3px solid var(--vio);padding-left:20px;font-size:clamp(22px,2.2vw,28px);line-height:1.25}
+.note{font-size:14px;color:var(--mute)}
+.board{max-width:640px}
+details.ob{margin-top:8px}
+details.ob summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.next{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;text-decoration:none;border-top:1px solid var(--ink);padding-top:20px}
+.next span{font-size:14px;color:var(--mute);display:block}
+.next b{font:400 clamp(40px,6vw,88px)/1 var(--serif);font-weight:400}
+.next:hover b{color:var(--vio)}
+.view{animation:in .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.name span{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.name span+span{animation-delay:.08s}
+@keyframes rise{from{opacity:0;transform:translateY(.25em)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.tl{margin-bottom:clamp(28px,4vw,48px)}
+.tr2{display:grid;grid-template-columns:13em minmax(0,1fr);gap:16px;align-items:center;min-height:30px}
+.tr2>span{font-size:14px;font-weight:500;text-align:right;color:var(--mute)}
+.tr2>div{position:relative;height:30px;border-left:1px solid var(--rule)}
+.tr2 i{position:absolute;top:9px;height:12px;border-radius:6px;background:var(--c)}
+.tr2.ax>div{border-top:1px solid var(--rule);height:28px}
+.tr2 em{position:absolute;top:8px;font:500 13px/1 var(--sans);font-style:normal;color:var(--mute);transform:translateX(-50%)}
+.tr2 em:first-child{transform:none}
+@media(max-width:600px){.tr2{grid-template-columns:7.5em minmax(0,1fr);gap:10px}.tr2>span{font-size:12px;line-height:1.2}.tr2 em:nth-child(even){display:none}}
+/* mockups */
+.stage{container-type:inline-size;width:100%}
+.pic .stage{max-width:720px}.hi .stage{max-width:960px}
+.comp{position:relative}
+.fan{display:flex;justify-content:center;align-items:center;padding:1.5em 0}
+.f3{font-size:1.78cqw}.f4{font-size:1.38cqw}
+.ph{flex:none;width:16em;height:34em;border-radius:2.6em;background:#16141c;padding:.5em;box-shadow:0 1.2em 2.4em -1em rgba(30,20,80,.35);font-family:var(--sans);color:#17141f;text-align:left}
+.fan .ph+.ph{margin-left:1.2em}
+.fan .ph:nth-child(even){transform:translateY(-1.4em)}
+@container (max-width:560px){.fan{font-size:2.55cqw}.fan .ph:nth-child(n+3){display:none}}
+.scr{background:#fff;border-radius:2.15em;height:100%;overflow:hidden;position:relative;font-size:.68em;line-height:1.3;display:flex;flex-direction:column}
+.scr p,.pop p{margin:0!important;font-size:inherit!important;max-width:none!important;color:inherit}
+.scr .mu,.pop .mu{color:#6b6780}
+.scr .lk,.pop .lk{color:#4a2fd0;margin-top:.7em!important}
+.scr .lb{margin:1em 0 .45em!important}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:1em 1.8em .4em;font-size:.95em}
+.isl{width:6.4em;height:1.9em;background:#16141c;border-radius:1em}
+.sig{display:flex;gap:2px;align-items:flex-end}.sig i{width:3px;background:#17141f;border-radius:1px}.sig i:nth-child(1){height:5px}.sig i:nth-child(2){height:7px}.sig i:nth-child(3){height:9px}
+.pd{padding:.6em 1.4em;flex:1;overflow:hidden}
+.pd h5{font:700 1.75em/1.1 var(--sans);margin:.3em 0 .25em;letter-spacing:-.02em}
+.mu{color:#6b6780}.sm{font-size:.92em;opacity:.85}.lk{color:#4a2fd0;font-weight:600;margin-top:.7em!important}
+.lb{font-weight:700;margin:1em 0 .45em!important}
+.cd{background:#fff;border:1px solid #ecebf2;border-radius:1em;padding:.8em .9em;margin-bottom:.55em}
+.cd.lav{background:#f2effd;border-color:#f2effd}
+.row{display:flex;align-items:center;gap:.8em}
+.th{width:3.6em;height:3.6em;border-radius:.7em;flex:none}
+.wk{display:flex;justify-content:space-between;margin:.9em 0 .2em}
+.wk span{display:flex;flex-direction:column;align-items:center;padding:.35em .45em;border-radius:.7em;font-weight:600}
+.wk small{font-size:.8em;color:#9a96a8;font-weight:500}.wk .on{background:#e6e0fb;color:#4a2fd0}
+.bt{background:#4a2fd0;color:#fff;font-weight:600;border-radius:.8em;padding:.75em 1.1em}
+.bt.w{background:rgba(255,255,255,.18);margin-top:.8em}
+.tm{display:flex;align-items:center;gap:.6em;padding:.25em 0}
+.tb{display:flex;justify-content:space-around;border-top:1px solid #ecebf2;padding:.7em .5em 1.4em}
+.tb span{display:flex;flex-direction:column;align-items:center;gap:.2em}.tb small{font-size:.78em}
+.bub{position:absolute;right:1.4em;top:8.2em;background:#f2effd;border-radius:.8em;padding:.45em .7em;font-size:.85em;width:8em;font-weight:600}
+.logo{width:2.2em;height:2.2em;border-radius:.6em;background:#4a2fd0;color:#fff;display:grid;place-items:center;font-weight:700}
+.hero-c{background:#4a2fd0;color:#fff;border-radius:1.1em;padding:1.1em;margin:.8em 0 .4em}
+.g{color:#2e9a52;font-size:1.2em}
+.dotg{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#2e9a52}
+.dotv{display:inline-block;width:.6em;height:.6em;border-radius:50%;border:2px solid #4a2fd0}
+.ok{width:2.4em;height:2.4em;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;margin:0 auto .4em}
+.bars{display:flex;align-items:flex-end;gap:.4em;height:7em;margin-bottom:.6em}.bars i{flex:1;border-radius:.3em .3em 0 0}
+.lime{width:2.6em;height:2.6em;border-radius:50%;background:#eef3c2;display:grid;place-items:center;flex:none}
+/* laptop */
+.lap{font-size:1.9cqw;width:46em;margin:1.2em auto;font-family:var(--sans);color:#17141f;text-align:left}
+.lid{background:#1a1820;border-radius:1.2em 1.2em .4em .4em;padding:1em}
+.lscr{display:grid;grid-template-columns:11em minmax(0,1fr);height:27em;background:#fff;border-radius:.3em;overflow:hidden;font-size:.62em;line-height:1.3}
+.lscr aside{padding:1.4em;border-right:1px solid #ecebf2}
+.lscr aside b{font-size:1.25em;line-height:1.15}
+.sm2{font-size:.88em;color:#6b6780;margin:.5em 0 0}
+.fl2{border-bottom:1px solid #ecebf2;padding:.4em 0;display:flex;flex-direction:column}.fl2 small{font-weight:600}.fl2 span{color:#6b6780}
+.mapw{position:relative;overflow:hidden}
+.pop{position:absolute;right:4%;top:5%;background:#fff;border-radius:.9em;padding:1em 1.1em;width:15.5em;box-shadow:0 .6em 1.6em -.4em rgba(30,20,80,.3);font-family:var(--sans);color:#17141f;font-size:1em;line-height:1.35}
+.pop p{margin:0}
+.pop.st2{position:relative;right:auto;bottom:auto;margin:1em auto;font-size:.62em}
+.chip{border:1px solid #d9d3f7;color:#4a2fd0;border-radius:99px;padding:.15em .6em;font-size:.9em}
+.base{height:1.1em;background:linear-gradient(#cfcbd8,#a9a5b4);border-radius:0 0 1.4em 1.4em;margin:0 -2.4em;position:relative}
+.base::before{content:"";position:absolute;left:50%;top:0;width:7em;height:.45em;margin-left:-3.5em;background:#bdb9c6;border-radius:0 0 .5em .5em}
+.md-wrap{width:100%;aspect-ratio:10/7;border-radius:4px;overflow:hidden}
+.pic.md,.hi.md{padding:0;background:#dfe4d0}.pic.md .md-wrap{height:100%;aspect-ratio:auto;border-radius:0}.hi.md .md-wrap{max-width:860px;border-radius:0}
+.brandb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;background:#f4f1ea;border-radius:4px;padding:20px;color:#2b2a24}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:14px}.sw span{display:flex;flex-direction:column;gap:4px}.sw i{height:40px;border-radius:3px;border:1px solid rgba(0,0,0,.08)}
+@media(max-width:600px){.brandb{grid-template-columns:minmax(0,1fr)}}
+/* tablet */
+@media(max-width:900px){
+.lede,.ab{grid-template-columns:minmax(0,1fr)}
+.fl{grid-template-columns:minmax(0,1fr)}
+.fl:nth-of-type(even) .pic{order:0}
+.job{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.job .tags{grid-column:2}
+.sk{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sk>div{padding:22px 20px 24px 0!important;border-left:0!important}
+.sk>div:nth-child(even){padding-left:20px!important;border-left:1px solid var(--rule)!important}
+.cs{grid-template-columns:minmax(0,1fr)}
+.cs .n{position:static}
+.three{grid-template-columns:minmax(0,1fr)}
+}
+/* phone */
+@media(max-width:600px){
+body{font-size:16px}
+.brand .f{display:none}.brand .s{display:inline}
+.top nav{gap:14px}.top nav a{font-size:14px}
+.grid{grid-template-columns:7.2em repeat(5,minmax(0,1fr))}
+.st{writing-mode:vertical-rl;transform:rotate(180deg);font-size:17px;min-height:118px;flex-direction:row;justify-content:flex-start;align-items:center;padding:0 0 10px}
+.st small{display:none}
+.persona{grid-template-columns:96px minmax(0,1fr)!important}
+.ln b{font-size:13px}
+.ln b i{display:none}
+.tr .dot{width:16px;height:16px;margin:-8px 0 0 -8px;border-width:3px}
+.sh{grid-template-columns:minmax(0,1fr)}.sh p{justify-self:start}
+.secs,.edu,.two,.facts,.cg{grid-template-columns:minmax(0,1fr)}
+.job{grid-template-columns:minmax(0,1fr)}.job .tags{grid-column:auto}
+.sk{grid-template-columns:minmax(0,1fr)}
+.sk>div{padding:20px 0!important;border-left:0!important}
+.span em{font-size:12px}
+.next{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Maria Żukowska, home"><span class="f">Maria Żukowska</span><span class="s">MŻ</span></a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ HOME ============ -->
+<div class="home view" id="home">
+<section class="hero band" id="top" aria-labelledby="nm">
+  <div class="wrap">
+    <h1 class="name" id="nm"><span>Maria</span><span>Żukowska</span></h1>
+    <div class="lede">
+      <p class="statement">Designing clearer paths through cities, care and culture, so people can find what they need.</p>
+      <p class="intro"><strong>Junior UX/UI designer in Warsaw.</strong> I'm studying Information Architecture at the University of Warsaw after a degree in Innovation Design at SWPS. I work where research, information and visual communication meet, on projects that connect people with places, services, brands and culture.</p>
+    </div>
+    <div class="map" aria-labelledby="mapt">
+      <h2 id="mapt">The work, as a line map</h2>
+      <p class="k">Each project is a station. Each discipline is a line that stops where I used it.</p>
+      <div class="grid" id="linemap"></div>
+    </div>
+    <a class="cue" href="#work"><span aria-hidden="true">↓</span> Explore selected work</a>
+  </div>
+</section>
+
+<section class="band" id="work" aria-labelledby="wt">
+  <div class="wrap">
+    <div class="sh"><h2 id="wt">Selected work</h2><p>Research-led projects about finding your way: through a city's support services, its transport system and a long-term illness. Followed by two studies in habit and brand.</p></div>
+
+    <a class="fl" href="#cultural-map">
+      <div class="pic"><div class="stage"><div class="comp" data-c="cm" role="img" aria-label="Laptop showing the Cultural Map of Warsaw with filters and violet pins, and an open centre card."></div></div></div>
+      <div>
+        <p class="cat">Research · Information architecture · Public service</p>
+        <h3>Cultural Map of Warsaw</h3>
+        <p class="d">An interactive map that helps children, teenagers and parents find free psychological and educational support across Warsaw. Made with the Warsaw Observatory of Culture.</p>
+        <dl class="meta"><dt>Year</dt><dd>2024</dd><dt>Role</dt><dd>Research, UX research, information architecture, data visualisation</dd><dt>Methods</dt><dd>Desk research, interviews, service verification, mapping, user testing</dd></dl>
+        <span class="more">Read the case study →</span>
+      </div>
+    </a>
+
+    <a class="fl" href="#tuitam">
+      <div class="pic"><div class="stage"><div class="comp" data-c="tui" role="img" aria-label="Four TUiTAM app screens: home with check-in, active journey timer, ride summary and carbon savings."></div></div></div>
+      <div>
+        <p class="cat">Smart mobility · Service design · UX/UI</p>
+        <h3>TUiTAM</h3>
+        <p class="d">Smart ticketing for Warsaw. A check-in, check-out system that calculates the fare automatically, so passengers pay for the distance they actually travel.</p>
+        <dl class="meta"><dt>Year</dt><dd>2026</dd><dt>Role</dt><dd>UX research, product design, information architecture</dd><dt>Methods</dt><dd>Desk research, benchmarking, information architecture, prototyping</dd></dl>
+        <span class="more">Read the case study →</span>
+      </div>
+    </a>
+
+    <a class="fl" href="#healthy-dialogue">
+      <div class="pic"><div class="stage"><div class="comp" data-c="hd" role="img" aria-label="Three Healthy Dialogue screens: Today, visit notes and a helpful library."></div></div></div>
+      <div>
+        <p class="cat">Healthcare · Research · Content design</p>
+        <h3>Healthy Dialogue</h3>
+        <p class="d">A digital companion that helps people living with chronic conditions prepare for appointments and talk with their doctors. In collaboration with the Ludzie i Medycyna Foundation.</p>
+        <dl class="meta"><dt>Year</dt><dd>2026</dd><dt>Role</dt><dd>UX research, content design, UX/UI design</dd><dt>Methods</dt><dd>Surveys, in-depth interviews, personas, prototype testing</dd></dl>
+        <span class="more">Read the case study →</span>
+      </div>
+    </a>
+
+    <div class="secs">
+      <h3>Also in the archive</h3>
+      <a class="sec" href="#meadow">
+        <div class="pic md"><div class="md-wrap" data-c="md" role="img" aria-label="Illustration of a Meadow shampoo bottle with a botanical label, standing on a stone among wild flowers."></div></div>
+        <p class="cat">Branding · Visual identity · Eye tracking</p>
+        <h4>Meadow by Hegron</h4>
+        <p>Rebranding a natural cosmetics brand for conscious consumers, tested with eye tracking. 2026, with Hegron and SWPS University.</p>
+        <span class="more">Read the case study →</span>
+      </a>
+      <a class="sec" href="#gym-app">
+        <div class="pic"><div class="stage"><div class="comp" data-c="gym" role="img" aria-label="Three Gym App screens: weekly plan, crowd meter at 35 percent and the Gym Buddy."></div></div></div>
+        <p class="cat">UX/UI · Behaviour · Team coordination</p>
+        <h4>Gym App</h4>
+        <p>A fitness app that helps beginners and busy people keep training, with a crowd meter and streak protection. 2026, as project coordinator.</p>
+        <span class="more">Read the case study →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band about" id="about" aria-labelledby="at">
+  <div class="wrap">
+    <div class="sh"><h2 id="at">About</h2><p>Information architect in training, people person by experience.</p></div>
+    <div class="ab">
+      <p class="pull">Most of my projects start with someone who can't find something: the right ticket, the right clinic, the question they meant to ask the doctor.</p>
+      <div class="txt">
+        <p>I studied Innovation Design at SWPS University, where projects like the Meadow rebrand combined market research, brand thinking and user testing. Now I'm doing a Master's in Information Architecture at the University of Warsaw, which is all about structure: categories, flows, labels and the logic that sits underneath an interface.</p>
+        <p>My approach is research first. I look at what exists, talk to the people involved, check the facts, and only then organise information into something people can use. I like working in teams, and I'm often the one keeping the process on track.</p>
+        <p>Alongside my studies I've spent years in front-line roles: in a restaurant, in a district cultural centre and now in an airline business lounge. They taught me how people actually behave when they're tired, in a hurry or unsure, which is exactly who I design for.</p>
+      </div>
+    </div>
+    <div class="facts">
+      <div><h3>Interested in</h3><ul><li>Culture and society</li><li>Inclusive design</li><li>User behaviour</li><li>Digital communication</li><li>Sociology</li></ul></div>
+      <div><h3>How I work</h3><ul><li>Desk research and benchmarking</li><li>Surveys and in-depth interviews</li><li>Personas and use cases</li><li>Information architecture and flows</li><li>Prototyping and usability testing</li><li>Eye tracking</li></ul></div>
+      <div><h3>Languages</h3><ul><li>Polish, native</li><li>English, C1</li></ul><h3 style="margin-top:22px">Based in</h3><p>Warsaw, Poland</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="education" aria-labelledby="et">
+  <div class="wrap">
+    <div class="sh"><h2 id="et">Education</h2><p>Two degrees, one direction: from inventing new solutions to structuring how people find their way through them.</p></div>
+    <div class="edu">
+      <div class="ed" style="--c:var(--vio)"><p class="w">University of Warsaw</p><h3>M.A. Information Architecture</h3><p>How information is organised, labelled and navigated, and how that shapes the way people use services and products.</p><span class="tag">In progress</span></div>
+      <div class="ed" style="--c:var(--lime)"><p class="w">SWPS University</p><h3>B.A. Innovation Design</h3><p>Design thinking, research and concept development, applied to products, services and brands. Meadow by Hegron was made here.</p><span class="tag">Graduated</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="experience" aria-labelledby="xt" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><h2 id="xt">Experience</h2><p>Five years of working with people face to face, in hospitality, culture and air travel.</p></div>
+    <div class="tl" aria-hidden="true">
+      <div class="tr2"><span>FOODX</span><div><i style="--c:var(--l4);left:5.6%;width:52.8%"></i></div></div>
+      <div class="tr2"><span>Wolskie Centrum Kultury</span><div><i style="--c:var(--l3);left:56.9%;width:11.1%"></i></div></div>
+      <div class="tr2"><span>LOT Business Lounge</span><div><i style="--c:var(--vio);left:73.6%;width:26.4%"></i></div></div>
+      <div class="tr2 ax"><span></span><div><em style="left:0.0%">2021</em><em style="left:16.7%">2022</em><em style="left:33.3%">2023</em><em style="left:50.0%">2024</em><em style="left:66.7%">2025</em><em style="left:83.3%">2026</em></div></div>
+    </div>
+
+    <article class="job">
+      <div class="when">2025 – now<small>Jun 2025 – present</small></div>
+      <div><h3>Passenger Service Specialist</h3><p class="org">LOT Business Lounge, Warsaw</p>
+        <ul><li>Premium service for Polish and international passengers in a fast-paced setting.</li><li>Clear information on flights, travel procedures and services, in Polish and English.</li><li>Helping create a seamless experience at a key physical brand touchpoint.</li></ul></div>
+      <ul class="tags"><li>Customer experience</li><li>Communication</li><li>Bilingual service</li></ul>
+    </article>
+    <article class="job">
+      <div class="when">2024 – 25<small>Jun 2024 – Jan 2025</small></div>
+      <div><h3>Communications Intern</h3><p class="org">Wolskie Centrum Kultury, Warsaw</p>
+        <ul><li>Supported communication and cultural engagement projects.</li><li>Prepared and edited informational and promotional content.</li><li>Helped organise cultural events and community initiatives, and communicate them to different audiences.</li></ul></div>
+      <ul class="tags"><li>Content</li><li>Cultural events</li><li>Community</li></ul>
+    </article>
+    <article class="job">
+      <div class="when">2021 – 24<small>May 2021 – Jun 2024</small></div>
+      <div><h3>Shift Supervisor, Social Media Manager, Waitress</h3><p class="org">FOODX</p>
+        <ul><li>Coordinated daily team operations, shifts and customer service.</li><li>Supported corporate events and hospitality services.</li><li>Managed the restaurant's social media and created promotional content.</li></ul></div>
+      <ul class="tags"><li>Team coordination</li><li>Event support</li><li>Social media</li></ul>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="skills" aria-labelledby="skt" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><h2 id="skt">Skills</h2><p>What I bring to a team, grouped by the kind of problem it solves.</p></div>
+    <div class="sk">
+      <div><h3>UX and research</h3><p class="w">Understanding people and structuring information</p><ul class="tags"><li>UX/UI design</li><li>User research</li><li>Information architecture</li><li>User behaviour</li><li>Usability testing</li></ul></div>
+      <div><h3>Visual communication</h3><p class="w">Making ideas legible and memorable</p><ul class="tags"><li>Visual communication</li><li>Visual identity</li><li>Content design</li><li>Creative content</li></ul></div>
+      <div><h3>Marketing and communication</h3><p class="w">Talking to audiences, online and in person</p><ul class="tags"><li>Digital communication</li><li>Communication materials</li><li>Consumer experience</li></ul></div>
+      <div><h3>Project and collaboration</h3><p class="w">Keeping teams and events moving</p><ul class="tags"><li>Project coordination</li><li>Teamwork</li><li>Event support</li><li>Presentation</li><li>Problem solving</li><li>Attention to detail</li></ul></div>
+      <div><h3>Tools</h3><p class="w">Everyday software</p><ul class="tags"><li>Figma</li><li>Miro</li><li>Adobe Photoshop</li><li>Adobe InDesign</li><li>Canva</li></ul></div>
+      <div><h3>Languages</h3><p class="w">Working languages</p><ul class="tags"><li>Polish, native</li><li>English, C1</li></ul></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ============ CASE: CULTURAL MAP ============ -->
+<article class="case view" id="cs-cultural-map" data-route="cultural-map" hidden>
+  <header class="ch band"><div class="wrap">
+    <a class="back" href="#work">← All work</a>
+    <h1 tabindex="-1">Cultural Map of Warsaw</h1>
+    <p class="sum">Mapping free psychological and educational support services, so families can find help when they need it.</p>
+    <dl class="cm"><div><dt>Year</dt><dd>2024</dd></div><div><dt>Team</dt><dd>4 people</dd></div><div><dt>Duration</dt><dd>1 semester</dd></div><div><dt>My role</dt><dd>Research, UX research, information architecture, data visualisation</dd></div><div><dt>Partner</dt><dd>Warsaw Observatory of Culture</dd></div></dl>
+  </div></header>
+  <div class="hi"><div class="stage"><div class="comp" data-c="cm" role="img" aria-label="Laptop showing the Cultural Map of Warsaw with filters and violet pins, and an open centre card."></div></div></div>
+  <div class="band"><div class="wrap">
+    <section class="cs"><div class="n"><span>01</span>Context</div><div>
+      <p>The project was part of Cultural Maps of Warsaw, run with the Warsaw Observatory of Culture. Warsaw has many free psychological and educational counselling centres, but the information about them is scattered and often hard to trust.</p>
+      <p>It was designed for children, teenagers, parents and caregivers looking for accessible support.</p></div></section>
+    <section class="cs"><div class="n"><span>02</span>Challenge</div><div>
+      <p>Identify, verify and map every free counselling centre in the city, and make support easier to discover. We set three goals:</p>
+      <div class="three"><div class="card"><h4>Improve access</h4><p>Help users quickly find the most suitable service.</p></div><div class="card"><h4>Centralise</h4><p>Bring scattered information into one searchable platform.</p></div><div class="card"><h4>Inform decisions</h4><p>Let families compare services and choose what fits.</p></div></div></div></section>
+    <section class="cs"><div class="n"><span>03</span>Research</div><div>
+      <p>We combined desk research on existing support networks, conversations with counselling centre staff and parents, and verification of every service by phone and email.</p>
+      <ol class="steps"><li>Identified centres through public databases, NGO directories and recommendations.</li><li>Interviewed staff members and parents.</li><li>Verified contact information, services and eligibility criteria.</li><li>Organised the data into categories and translated it into an accessible map structure.</li></ol>
+      <h3>What we verified for each centre</h3>
+      <figure style="margin:0">
+        <ul class="tags"><li>Contact information</li><li>Opening hours</li><li>Child age groups</li><li>Types of support</li><li>Eligibility requirements</li><li>Registration process</li></ul>
+      </figure></div></section>
+    <section class="cs"><div class="n"><span>04</span>Insights</div><div>
+      <div class="three">
+        <div><span class="big">68%</span><p>of parents reported difficulties finding free psychological support for their children.</p></div>
+        <div><span class="big">55%</span><p>of online information was outdated, incomplete or difficult to verify.</p></div>
+        <div><span class="big">72%</span><p>wanted centralised information about services, locations and registration requirements.</p></div>
+      </div><p class="note">Figures from the project's own research.</p></div></section>
+    <section class="cs"><div class="n"><span>05</span>Concept and design</div><div>
+      <p>One map, filterable by what a family actually knows when they start looking: their district, the child's age, the type of support, eligibility and the form of support. Each pin opens a card with the address, age range, services such as consultation, diagnostics and therapy, and a phone number.</p>
+      <p>My part was the information architecture: the category structure, the filtering system and the data visualisation.</p>
+      <figure><div class="pp stage" style="max-width:420px;background:#eef0ea"><div class="comp" data-c="cm-card"></div></div><figcaption>A centre card on the map.</figcaption></figure></div></section>
+    <section class="cs"><div class="n"><span>07</span>Outcome</div><div>
+      <p>An interactive public map of free psychological and educational counselling centres across Warsaw, which helps families discover services more quickly and navigate the system with more confidence. The map is published online at <b>culturalmapawarsaw.pl/poradnie-ppp</b>.</p>
+      <h3>My role</h3><p>I was responsible for research and interviews, data analysis and service verification. I contributed to the information architecture, category structure, filtering system and data visualisation, and took part in user testing and validation of the final solution.</p>
+      <ul class="flow"><li>Research and interviews</li><li>Information architecture</li><li>Data visualisation</li><li>User testing</li></ul>
+      <blockquote>Good information design can make support services easier to find when people need them most.</blockquote></div></section>
+    <a class="next" href="#tuitam"><div><span>Next project</span><b>TUiTAM</b></div><span aria-hidden="true" style="font-size:40px">→</span></a>
+  </div></div>
+</article>
+
+<!-- ============ CASE: TUiTAM ============ -->
+<article class="case view" id="cs-tuitam" data-route="tuitam" hidden>
+  <header class="ch band"><div class="wrap">
+    <a class="back" href="#work">← All work</a>
+    <h1 tabindex="-1">TUiTAM</h1>
+    <p class="sum">Smart ticketing for Warsaw: an account-based system built on check-in and check-out, automatic fare calculation and fare capping.</p>
+    <dl class="cm"><div><dt>Year</dt><dd>2026</dd></div><div><dt>Team</dt><dd>5 people</dd></div><div><dt>Duration</dt><dd>1 semester</dd></div><div><dt>My role</dt><dd>UX research, product design, information architecture</dd></div><div><dt>Type</dt><dd>Smart mobility project</dd></div></dl>
+  </div></header>
+  <div class="hi"><div class="stage"><div class="comp" data-c="tui" role="img" aria-label="Four TUiTAM app screens: home with check-in, active journey timer, ride summary and carbon savings."></div></div></div>
+  <div class="band"><div class="wrap">
+    <section class="cs"><div class="n"><span>01</span>Context</div><div>
+      <p>Public transport users often pay for time rather than for the journey they actually make. Delays, disruptions and transfers create uncertainty, which makes it hard to choose the right ticket and avoid overpaying.</p>
+      <p>The system is for daily commuters, students, seniors, occasional passengers and tourists.</p></div></section>
+    <section class="cs"><div class="n"><span>02</span>Challenge</div><div>
+      <div class="three"><div class="card"><h4>Less ticket stress</h4><p>Passengers no longer need to predict travel time before a journey.</p></div><div class="card"><h4>Fairer fares</h4><p>Users pay only for the distance actually travelled.</p></div><div class="card"><h4>Sustainable mobility</h4><p>A simpler, more transparent experience that encourages public transport.</p></div></div></div></section>
+    <section class="cs"><div class="n"><span>03</span>Research</div><div>
+      <p>Desk research covered Warsaw public transport, account-based ticketing systems, smart mobility initiatives and existing ticketing apps. We benchmarked three systems in other cities:</p>
+      <ul class="tags"><li>OVpay, Netherlands</li><li>TfL Go, London</li><li>Troika Card, Moscow</li></ul></div></section>
+    <section class="cs"><div class="n"><span>04</span>Insights</div><div>
+      <p>Four problems came up again and again:</p>
+      <div class="two"><div class="card"><p>Choosing the correct ticket.</p></div><div class="card"><p>Fear of the ticket expiring mid-journey.</p></div><div class="card"><p>Paying for delays outside the passenger's control.</p></div><div class="card"><p>Limited transparency of transport costs.</p></div></div></div></section>
+    <section class="cs"><div class="n"><span>05</span>Concept</div><div>
+      <p>Instead of choosing a ticket, the passenger simply checks in and out. The system does the rest.</p>
+      <ol class="steps"><li>Check in with a phone, smartwatch or card.</li><li>The system records the journey.</li><li>Check out at the destination.</li><li>The fare is calculated automatically.</li><li>The best available tariff is applied.</li><li>Payment is processed automatically.</li></ol>
+      <h3>Key features</h3>
+      <div class="two"><p><b>Live journey status.</b> Transport mode, travel time and estimated fare in real time.</p><p><b>Trip history.</b> Routes, check-ins, check-outs and downloadable receipts.</p><p><b>Automatic top-up.</b> Predefined amounts and a top-up threshold.</p><p><b>Discount management.</b> Automatic discounts for students, seniors, children and passengers with disabilities.</p><p><b>Fare correction.</b> Forgot to check out? Submit a correction and the difference is refunded.</p><p><b>Fare capping.</b> Once the weekly cap is reached, further journeys are free.</p></div></div></section>
+    <section class="cs"><div class="n"><span>06</span>Design and development</div><div>
+      <h3 style="margin-top:0">Information architecture</h3>
+      <ul class="flow"><li>Onboarding</li><li>Add payment method</li><li>Check-in</li><li>Journey tracking</li><li>Check-out</li><li>Fare calculation</li><li>History and receipts</li></ul>
+      <p>The service draws on three kinds of data: mobility data (check-ins, check-outs, routes, stations), infrastructure data (timetables, disruptions, real-time information) and user data (travel history, discount eligibility, settings).</p>
+      <h3>Final prototype screens</h3><ul class="tags"><li>Welcome</li><li>Create profile</li><li>Ready to travel</li><li>Choose how to ride</li><li>You're checked in</li><li>Ride summary</li><li>Buy ticket</li><li>Payment</li><li>My tickets</li><li>My trips</li><li>Carbon impact</li><li>Menu</li></ul></div></section>
+    <section class="cs"><div class="n"><span>07</span>Intended impact</div><div>
+      <div class="three"><div><h3 style="margin-top:0">For passengers</h3><p>Less stress, more transparent pricing, no tickets to buy in advance, automatic fare optimisation.</p></div><div><h3 style="margin-top:0">For Warsaw</h3><p>Better transport analytics, higher public transport adoption, smart city development.</p></div><div><h3 style="margin-top:0">For operators</h3><p>Lower operating costs, less ticketing infrastructure, planning based on mobility data.</p></div></div>
+      <h3>My contribution</h3><p>I took part in user research, information architecture design, service design decisions and the creation of the mobile app prototype.</p></div></section>
+    <section class="cs"><div class="n"><span>08</span>Reflection</div><div>
+      <blockquote class="q">This project let me explore the intersection of UX design, information architecture and smart city services. The biggest challenge was designing a system that balances automation, transparency and accessibility for a very diverse group of passengers.</blockquote></div></section>
+    <a class="next" href="#healthy-dialogue"><div><span>Next project</span><b>Healthy Dialogue</b></div><span aria-hidden="true" style="font-size:40px">→</span></a>
+  </div></div>
+</article>
+
+<!-- ============ CASE: HEALTHY DIALOGUE ============ -->
+<article class="case view" id="cs-healthy-dialogue" data-route="healthy-dialogue" hidden>
+  <header class="ch band"><div class="wrap">
+    <a class="back" href="#work">← All work</a>
+    <h1 tabindex="-1">Healthy Dialogue</h1>
+    <p class="sum">A digital companion that helps people living with chronic conditions prepare for appointments, organise information and talk with healthcare professionals.</p>
+    <dl class="cm"><div><dt>Year</dt><dd>2026</dd></div><div><dt>Team</dt><dd>8 people</dd></div><div><dt>Duration</dt><dd>3 months</dd></div><div><dt>My role</dt><dd>UX research, content design, UX/UI design</dd></div><div><dt>Partner</dt><dd>Ludzie i Medycyna Foundation</dd></div></dl>
+  </div></header>
+  <div class="hi"><div class="stage"><div class="comp" data-c="hd" role="img" aria-label="Three Healthy Dialogue screens: Today, visit notes and a helpful library."></div></div></div>
+  <div class="band"><div class="wrap">
+    <section class="cs"><div class="n"><span>01</span>Context</div><div>
+      <p>The project explored how people living with chronic conditions manage information, prepare for appointments and navigate healthcare decisions. It was designed for patients, their caregivers and anyone who struggles to keep health information in order.</p></div></section>
+    <section class="cs"><div class="n"><span>02</span>Challenge</div><div>
+      <p>Reduce uncertainty and improve communication between patients and healthcare professionals.</p>
+      <div class="three"><div class="card"><h4>Communication</h4><p>Help patients prepare and ask better questions.</p></div><div class="card"><h4>Less uncertainty</h4><p>Make medical information easier to understand and revisit.</p></div><div class="card"><h4>Self-management</h4><p>A simple tool for organising treatment-related information.</p></div></div></div></section>
+    <section class="cs"><div class="n"><span>03</span>Research</div><div>
+      <div class="two"><p><b>Desk research.</b> Healthcare reports, patient experiences and chronic care studies.</p><p><b>Surveys.</b> Quantitative research with people living with chronic conditions.</p><p><b>In-depth interviews.</b> Challenges, emotions and information needs.</p><p><b>Prototyping.</b> Testing concepts and improving the solution through iteration.</p></div>
+      <h3>What we explored</h3>
+      <ul class="tags"><li>Appointment preparation</li><li>Trusted information sources</li><li>Caregiver involvement</li><li>Communication barriers</li><li>Note-taking habits</li><li>Treatment organisation</li></ul></div></section>
+    <section class="cs"><div class="n"><span>04</span>Insights</div><div>
+      <div class="three"><div class="card"><h4>Information overload</h4><p>Patients struggle to organise and remember important medical information.</p></div><div class="card"><h4>Appointment stress</h4><p>Many participants said they forget their questions during visits.</p></div><div class="card"><h4>Trust matters</h4><p>Healthcare professionals remain the most trusted source of information.</p></div></div></div></section>
+    <section class="cs"><div class="n"><span>05</span>Concept</div><div>
+      <p>Because patients trust their doctors most, the app doesn't try to replace that conversation. It prepares for it: appointment preparation, question management, note-taking and access to previous recommendations, all in one place.</p></div></section>
+    <section class="cs"><div class="n"><span>06</span>My role</div><div>
+      <p>I took part in qualitative and quantitative research, insight synthesis and concept development. I contributed to personas, information architecture, content structure and prototype evaluation.</p>
+      <ul class="flow"><li>Research and insights</li><li>Information architecture</li><li>Content design</li><li>Prototype testing</li></ul>
+      <blockquote>Designing for healthcare means designing for moments when clarity, trust and support matter most.</blockquote></div></section>
+    <a class="next" href="#meadow"><div><span>Next project</span><b>Meadow by Hegron</b></div><span aria-hidden="true" style="font-size:40px">→</span></a>
+  </div></div>
+</article>
+
+<!-- ============ CASE: MEADOW ============ -->
+<article class="case view" id="cs-meadow" data-route="meadow" hidden>
+  <header class="ch band"><div class="wrap">
+    <a class="back" href="#work">← All work</a>
+    <h1 tabindex="-1">Meadow by Hegron</h1>
+    <p class="sum">Rebranding a natural cosmetics brand to connect with conscious consumers who value natural care and authentic beauty.</p>
+    <dl class="cm"><div><dt>Year</dt><dd>2026</dd></div><div><dt>My role</dt><dd>Branding, content design, visual identity</dd></div><div><dt>Tools</dt><dd>Figma, Photoshop, UX research, eye tracking</dd></div><div><dt>Context</dt><dd>Student project with the Hegron brand, SWPS University</dd></div></dl>
+  </div></header>
+  <div class="hi md"><div class="md-wrap" data-c="md" role="img" aria-label="Illustration of a Meadow shampoo bottle with a botanical label, standing on a stone among wild flowers."></div></div>
+  <div class="band"><div class="wrap">
+    <section class="cs"><div class="n"><span>01</span>Context</div><div>
+      <p>The goal was to refresh the brand's visual identity for today's market and create an identity that speaks to conscious consumers.</p>
+      <h3>Who it's for</h3>
+      <ul style="margin:0"><li>Woman, 18 to 35, living in a big city</li><li>Interested in new trends and values natural ingredients</li><li>Cares about her well-being</li><li>Looks for effective products with visible results and honest ingredients</li></ul></div></section>
+    <section class="cs"><div class="n"><span>03</span>Process</div><div>
+      <ol class="steps"><li><b>Research.</b> Analysis of the market, trends, competitors and user needs.</li><li><b>Brand direction.</b> Brand values, tone of voice and key brand guidelines.</li><li><b>Visual identity.</b> A new logo, visual system and brand communication.</li><li><b>UX and perception.</b> Verifying brand perception with user research and eye tracking.</li></ol>
+      <figure><div data-c="md-brand"></div><figcaption>The new logo and colour palette, drawn from the product line.</figcaption></figure></div></section>
+    <section class="cs"><div class="n"><span>05</span>Concept</div><div>
+      <p>The name Meadow puts the product's natural character first, with communication built on emotion and a connection to nature. It was chosen for its softness, authenticity, aesthetic harmony and contemporary appeal.</p>
+      <ul class="tags"><li>Naturalness</li><li>Calm</li><li>Care</li><li>Sustainability</li><li>Contemporary beauty</li></ul></div></section>
+    <section class="cs"><div class="n"><span>06</span>Design</div><div>
+      <p>A product line for different hair needs, inspired by nature and backed by science: <b>Hydration</b> for normal and dry hair, <b>Strength and volume</b> for fine and weakened hair, <b>Regeneration</b> for damaged and brittle hair.</p>
+      <figure><div data-c="md-line" role="img" aria-label="The Meadow product line: bottles and tubes in blush, sage, lilac and blue."></div></figure>
+      <h3>Eye-tracking research</h3>
+      <p>We tested two versions of the label design to see which elements attract attention and which are easier to read.</p>
+      <div data-c="md-labels"></div><p class="note">Illustrative redraw of the two tested label versions.</p></div></section>
+    <section class="cs"><div class="n"><span>07</span>Outcome</div><div>
+      <p>A contemporary brand identity that combines naturalness, aesthetics and honest communication. The project helped improve brand perception, increase visual consistency and build a stronger emotional connection with conscious consumers.</p>
+      <h3>My role</h3><p>I was responsible for creating the new brand identity, conducting research and user testing, developing the visual system, designing the product line and packaging, and brand communication.</p>
+      <blockquote>Nature inspires. Design connects. Authenticity stays.</blockquote></div></section>
+    <a class="next" href="#gym-app"><div><span>Next project</span><b>Gym App</b></div><span aria-hidden="true" style="font-size:40px">→</span></a>
+  </div></div>
+</article>
+
+<!-- ============ CASE: GYM APP ============ -->
+<article class="case view" id="cs-gym-app" data-route="gym-app" hidden>
+  <header class="ch band"><div class="wrap">
+    <a class="back" href="#work">← All work</a>
+    <h1 tabindex="-1">Gym App</h1>
+    <p class="sum">A fitness app that supports consistency through a hybrid plan, a crowd meter, a Gym Buddy, micro-learning and streak protection.</p>
+    <dl class="cm"><div><dt>Year</dt><dd>2026</dd></div><div><dt>Team</dt><dd>4 people</dd></div><div><dt>Duration</dt><dd>1 semester</dd></div><div><dt>My role</dt><dd>Project coordination, UX/UI</dd></div><div><dt>Type</dt><dd>UX/UI design project</dd></div></dl>
+  </div></header>
+  <div class="hi"><div class="stage"><div class="comp" data-c="gym" role="img" aria-label="Three Gym App screens: weekly plan, crowd meter at 35 percent and the Gym Buddy."></div></div></div>
+  <div class="band"><div class="wrap">
+    <section class="cs"><div class="n"><span>01</span>Context</div><div>
+      <p>Gym App helps people stay consistent with training even when they're tired, short on time or unsure what to do. It's for beginners, busy people and anyone trying to build a healthy habit.</p></div></section>
+    <section class="cs"><div class="n"><span>02</span>Challenge</div><div>
+      <div class="three"><div class="card"><h4>Consistency</h4><p>Make training easy and fit it into real life.</p></div><div class="card"><h4>Lower barriers</h4><p>Simple instructions and a crowd meter.</p></div><div class="card"><h4>Build habits</h4><p>Smart alternatives instead of skipping workouts.</p></div></div></div></section>
+    <section class="cs"><div class="n"><span>03</span>Research</div><div>
+      <div class="two"><p><b>Desk research.</b> Reports, WHO and the market.</p><p><b>Benchmark.</b> Crowd meters, plans and fitness apps.</p><p><b>User research.</b> Motivations and barriers.</p><p><b>Use cases.</b> Quiz, training and workouts.</p></div>
+      <h3>What we checked</h3>
+      <ul class="tags"><li>Goals and level</li><li>Training time</li><li>Gym crowd</li><li>Equipment at home</li><li>Past experience</li><li>Workout continuity</li></ul></div></section>
+    <section class="cs"><div class="n"><span>04</span>Insights</div><div>
+      <div class="three"><div class="card"><h4>Fatigue</h4><p>Most users train before or after work.</p></div><div class="card"><h4>Uncertainty</h4><p>Stress and lack of motivation get in the way.</p></div><div class="card"><h4>Minimum matters</h4><p>Short workouts save the habit.</p></div></div></div></section>
+    <section class="cs"><div class="n"><span>07</span>Outcome</div><div>
+      <p>The prototype includes a starter quiz, a plan generator, a crowd meter, challenges and workout logging: plan, streak and workout tracking in one place.</p>
+      <h3>My role</h3><p>I was the project coordinator. I organised the process, divided tasks, aligned decisions and oversaw the research so that insights shaped the product.</p>
+      <ul class="flow"><li>Research and insight</li><li>UX and flows</li><li>Product decisions</li><li>Presentation and narrative</li></ul>
+      <blockquote>Empathetic design that supports movement, without pressure, comparison or chaos.</blockquote></div></section>
+    <a class="next" href="#cultural-map"><div><span>Back to the first project</span><b>Cultural Map of Warsaw</b></div><span aria-hidden="true" style="font-size:40px">→</span></a>
+  </div></div>
+</article>
+
+<!-- ============ CONTACT (always visible) ============ -->
+<section class="band contact" id="contact" aria-labelledby="ct">
+  <div class="wrap">
+    <h2 id="ct">Have a project, idea or question?</h2>
+    <div class="cg">
+      <div><p class="m">Write to me, I'd love to hear about it.</p><a class="mail" href="mailto:marysiazukowska02@gmail.com">marysiazukowska02@gmail.com</a><br><button class="btn" id="copy" type="button">Copy email address</button></div>
+      <div><p class="m">Or call</p><p style="font-size:20px;font-weight:500;white-space:nowrap">+30 695 543 2504</p><p class="m" style="margin-top:14px">Warsaw, Poland · Polish and English</p></div>
+    </div>
+    <footer style="color:rgba(255,255,255,.75)"><span>© 2026 Maria Żukowska</span><a href="#top">Back to top ↑</a></footer>
+  </div>
+</section>
+</main>
+
+<script src="mock.js"></script>
+<script>
+{
+const P=[["cultural-map","Cultural Map","2024"],["tuitam","TUiTAM","2026"],["healthy-dialogue","Healthy Dialogue","2026"],["gym-app","Gym App","2026"],["meadow","Meadow","2026"]];
+const L=[["Research","--l1",[0,1,2,3,4]],["Information architecture","--l2",[0,1,2]],["UX/UI design","--l3",[1,2,3]],["Visual communication","--l4",[0,4]]];
+const g=document.getElementById("linemap");
+const c=i=>(i+.5)*20;
+let h='<span aria-hidden="true"></span>'+P.map(p=>`<a class="st" href="#${p[0]}">${p[1]}<small>${p[2]}</small></a>`).join("");
+h+=L.map(l=>{const s=l[2],a=c(s[0]),b=c(s[s.length-1]);
+return `<div class="ln" style="--c:var(${l[1]})"><b><i></i>${l[0]}</b><div class="tr" role="img" aria-label="${l[0]}: ${s.map(i=>P[i][1]).join(", ")}">${P.map((_,i)=>`<span class="col" style="left:${c(i)}%"></span>`).join("")}<span class="bar" style="left:${a}%;width:${b-a}%"></span>${s.map(i=>`<span class="dot" style="left:${c(i)}%"></span>`).join("")}</div></div>`}).join("");
+g.innerHTML=h;
+
+const home=document.getElementById("home");
+const cases=[...document.querySelectorAll(".case")];
+const navs=[...document.querySelectorAll(".top nav a")];
+let cur=null;
+function route(){
+  const id=location.hash.slice(1);
+  const cs=cases.find(x=>x.dataset.route===id);
+  if(cs){
+    home.hidden=true;cases.forEach(x=>x.hidden=x!==cs);
+    if(cur!==cs){cs.classList.remove("view");void cs.offsetWidth;cs.classList.add("view");window.scrollTo(0,0);cs.querySelector("h1").focus({preventScroll:true});}
+    cur=cs;navs.forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#work"));
+    document.title=cs.querySelector("h1").textContent+" · Maria Żukowska";
+    return;
+  }
+  const was=cur;cur=null;
+  cases.forEach(x=>x.hidden=true);home.hidden=false;
+  document.title="Maria Żukowska";
+  const t=id&&document.getElementById(id);
+  if(t){if(was){t.scrollIntoView({behavior:"instant"})}else{t.scrollIntoView()}}
+  else if(was){window.scrollTo(0,0)}
+}
+cases.forEach(cs=>[...cs.querySelectorAll(".cs .n span")].forEach((sp,i)=>sp.textContent=String(i+1).padStart(2,"0")));
+addEventListener("hashchange",route);route();
+
+const secs=["work","about","experience","contact"].map(i=>document.getElementById(i));
+const io=new IntersectionObserver(es=>{if(cur)return;es.forEach(e=>{if(e.isIntersecting){navs.forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+e.target.id))}})},{rootMargin:"-45% 0px -50% 0px"});
+secs.forEach(s=>io.observe(s));
+
+const btn=document.getElementById("copy");
+btn.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("marysiazukowska02@gmail.com");btn.textContent="Copied"}catch(e){btn.textContent="Select the address above to copy"}setTimeout(()=>btn.textContent="Copy email address",2400)});
+}
+</script>
+</body>
+</html>
